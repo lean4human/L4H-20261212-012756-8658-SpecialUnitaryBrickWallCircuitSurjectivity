@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-012756-8658-SpecialUnitaryBrickWallCircuitSurjectivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $n\\in\\{3,4,5\\}$, let $F_n$ be the matrix-valued map obtained by evaluating the fixed $n$-qubit brick wall circuit specified below, with one independent real angle at each rotation gate. Is every one of the three maps surjective onto the corresponding special unitary group? More precisely, does\n$$\n\\forall n\\in\\{3,4,5\\}\\quad\\forall U\\in\\mathrm{SU}(2^n)\\quad\n\\exists\\theta\\in\\mathbb{R}^{4^n-1}\\quad F_n(\\theta)=U\n$$\nhold, where $\\mathrm{SU}(2^n)=\\{U\\in\\mathbb{C}^{2^n\\times 2^n}:U^\\dagger U=I,\\ \\det U=1\\}$? The equality is entry by entry in the computational basis.",
+          "title": "Surjectivity of the three-, four-, and five-qubit brick wall circuits",
+          "value": "A resolution would determine whether the three fixed nearest-neighbour layouts can realize every special unitary matrix in their respective dimensions with the gate and parameter counts of the paper."
+        },
+        "zh": {
+          "statement": "对每个 $n\\in\\{3,4,5\\}$，将下述固定的 $n$ 量子比特砖墙电路求值，得到矩阵映射 $F_n$。每个旋转门各有一个独立实角。三个映射是否各自满射到相应的特殊酉群？具体而言，是否成立\n$$\n\\forall n\\in\\{3,4,5\\}\\quad\\forall U\\in\\mathrm{SU}(2^n)\\quad\n\\exists\\theta\\in\\mathbb{R}^{4^n-1}\\quad F_n(\\theta)=U,\n$$\n其中 $\\mathrm{SU}(2^n)=\\{U\\in\\mathbb{C}^{2^n\\times 2^n}:U^\\dagger U=I,\\ \\det U=1\\}$？等式在计算基上逐项成立。",
+          "title": "三、四、五量子比特特殊酉砖墙电路的满射性",
+          "value": "解决这项猜想将确定这三个固定的最近邻电路能否用论文给出的门数和参数数目，精确实现各自维数下的每一个特殊酉矩阵。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David Wierichs",
+          "Korbinian Kottmann",
+          "Nathan Killoran"
+        ],
+        "locator": "Section Two, page 2, Table One and its caption, Equation One and footnote 2. Figure One on page 1 gives the general layout. Sections Five and Six on page 9 discuss the status of universality.",
+        "path": "README.md",
+        "prior_credit": "David Wierichs, Korbinian Kottmann, and Nathan Killoran specified these three templates and conjectured their universality. They reported numerical Jacobian rank tests and numerical synthesis of sampled target matrices.",
+        "revision": "72dd6284e413b7c09066ebb9337566de602ebe63",
+        "sha256": "ff72e41e5c51aa067b1eaabb044aac0e638c33aafc5d4b46777e1a2154a512ee"
+      },
+      "state": "preparing",
+      "target_digest": "86e51435178fe147cff69cae595f637448d376ee13e9217e8b4d50536bfddb89"
+    }
+  }
 }
