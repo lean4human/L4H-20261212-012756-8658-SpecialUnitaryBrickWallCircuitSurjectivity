@@ -24,6 +24,30 @@
           "value": "解决这项猜想将确定这三个固定的最近邻电路能否用论文给出的门数和参数数目，精确实现各自维数下的每一个特殊酉矩阵。"
         }
       },
+      "review": {
+        "boundary_cases": "The three-qubit circuit ends with a full brick and a brick with only Y rotations. The four-qubit circuit has an asymmetric partial brick. The five-qubit circuit has no remainder. The rotation counts ensure every angle index is in range.",
+        "correspondence": {
+          "conclusion": "For each admissible target there is an angle vector for which the matrix of its fixed circuit equals the chosen target exactly.",
+          "correspondence": "Circuit order is reversed in matrix multiplication on column vectors. Numbering wires from zero and placing the top wire in the least significant bit selects a common basis convention. The half-angle rotations make the real parameter space a periodic lift of the parameter torus, preserving the image.",
+          "definitions": "The special unitary group is characterized by unitarity and determinant one. The evaluator uses the Pauli Y and Z rotations, controlled Z, the chronological gate lists, and the computational basis.",
+          "hypotheses": "Each conjunct uses the fixed schedule for its qubit count and targets every matrix satisfying the two special-unitary equations. Each rotation has an independent real angle.",
+          "reviewer": "site-review-yleQ8rhXaqC_nxmXrJWbcZPrEeDX6WFOgKh8YpuIUYA",
+          "scope": "The three conjuncts are precisely the three special unitary columns of Table One. The conclusion and the exact evaluation map are stated separately from the critical-values conjecture and from the orthogonal and symplectic circuits.",
+          "source_statement": "In the caption of Table One, Wierichs, Kottmann, and Killoran conjecture universality of the displayed circuits on three, four, and five qubits."
+        },
+        "dependencies": "Figure One, Table One, Equation One and footnote two specify the layouts and order. Equation Ten and Appendix F give the circuit map. The numerical results and conditional argument in Section Five support the authors’ motivation for the open question.",
+        "domains": "The three matrix orders are eight, sixteen, and thirty-two. Their angle vector lengths are sixty-three, two hundred fifty-five, and one thousand twenty-three. All angles are real and the target matrices are complex.",
+        "evidence": {
+          "audit_sha256": "1ace14aab9d75ce3bfcdb459bb96298ce2f0c0d4184510519e373395eb011300",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e9e93537127d0e3a447b09148ce129995c2caba20c3d9f18901c0d170a87cc28"
+        },
+        "nonvacuity": "Each target group contains the identity. In the selected circuit sizes each embedded controlled Z has an even number of negative diagonal entries, and embedded Pauli rotations have determinant one. Thus every actual gate product lies in the corresponding special unitary group.",
+        "preparer": "site-publication-72dd6284e413b7c09066ebb9337566de602ebe63",
+        "reviewer": "site-review-yleQ8rhXaqC_nxmXrJWbcZPrEeDX6WFOgKh8YpuIUYA",
+        "source_sha256": "ff72e41e5c51aa067b1eaabb044aac0e638c33aafc5d4b46777e1a2154a512ee",
+        "target_digest": "86e51435178fe147cff69cae595f637448d376ee13e9217e8b4d50536bfddb89"
+      },
       "source": {
         "authors": [
           "David Wierichs",
@@ -36,7 +60,7 @@
         "revision": "72dd6284e413b7c09066ebb9337566de602ebe63",
         "sha256": "ff72e41e5c51aa067b1eaabb044aac0e638c33aafc5d4b46777e1a2154a512ee"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "86e51435178fe147cff69cae595f637448d376ee13e9217e8b4d50536bfddb89"
     }
   }
