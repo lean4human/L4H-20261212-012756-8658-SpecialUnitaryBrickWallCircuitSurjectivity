@@ -1,0 +1,131 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each $n\\in\\{3,4,5\\}$, let $F_n$ be the matrix-valued map obtained by evaluating the fixed $n$-qubit brick wall circuit specified below, with one independent real angle at each rotation gate. Is every one of the three maps surjective onto the corresponding special unitary group? More precisely, does\n$$\n\\forall n\\in\\{3,4,5\\}\\quad\\forall U\\in\\mathrm{SU}(2^n)\\quad\n\\exists\\theta\\in\\mathbb{R}^{4^n-1}\\quad F_n(\\theta)=U\n$$\nhold, where $\\mathrm{SU}(2^n)=\\{U\\in\\mathbb{C}^{2^n\\times 2^n}:U^\\dagger U=I,\\ \\det U=1\\}$? The equality is entry by entry in the computational basis.",
+      "id": "all-target-matrices",
+      "lean_fragment": "    let initial := (List.finRange n).flatMap (fun q => Sum.inr (q, true) :: yz n q)\n    let layer := pairs.flatMap (fun pair => brick n pair.1 pair.2)\n    let gates := initial ++ (List.replicate repetitions layer).flatten ++ remainder\n    ∀ U : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ,\n      U.conjTranspose * U = 1 → U.det = 1 →\n      ∃ angles : Fin d → ℝ,\n        (gates.foldl\n          (fun (state : ℕ × Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) gate =>\n            match gate with\n            | Sum.inl (q, r) => (state.1, controlledZ q r * state.2)\n            | Sum.inr (q, zAxis) =>\n              let angle := if h : state.1 < d then angles ⟨state.1, h⟩ else 0\n              (state.1 + 1, rotation q zAxis angle * state.2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\mathrm{SU}(2^n)=\\{U\\in\\mathbb{C}^{2^n\\times 2^n}:U^\\dagger U=I,\\ \\det U=1\\}$",
+      "id": "special-unitary-matrices",
+      "lean_fragment": "    let initial := (List.finRange n).flatMap (fun q => Sum.inr (q, true) :: yz n q)\n    let layer := pairs.flatMap (fun pair => brick n pair.1 pair.2)\n    let gates := initial ++ (List.replicate repetitions layer).flatten ++ remainder",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the single-qubit Pauli matrices $Y$ and $Z$, put $R_P(t)=\\cos(t/2)I-i\\sin(t/2)P$ for $P\\in\\{Y,Z\\}$.",
+      "id": "pauli-rotations",
+      "lean_fragment": "    let rotation (q : Fin n) (zAxis : Bool) (θ : ℝ) :\n        Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ :=\n      let c := Complex.ofReal (Real.cos (θ / 2))\n      let s := Complex.ofReal (Real.sin (θ / 2))\n      fun x y =>\n        if (List.finRange n).all (fun r => r == q || bit x r == bit y r) then\n          if zAxis then\n            if bit x q == bit y q then\n              if bit x q then c + Complex.I * s else c - Complex.I * s\n            else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The controlled-Z gate $\\mathrm{CZ}_{a,b}$ is diagonal and multiplies a computational basis vector by $-1$ exactly when its bits on wires $a,b$ are both $1$.",
+      "id": "controlled-z",
+      "lean_fragment": "    let bit (x : Fin (2 ^ n)) (q : Fin n) : Bool := x.val.testBit q.val\n    let controlledZ (q r : Fin n) : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ :=\n      fun x y => if x = y then (if bit x q && bit x r then -1 else 1) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The circuit first applies $R_Z,R_Y,R_Z$ on each wire.",
+      "id": "initial-rotations",
+      "lean_fragment": "          else if bit x q == bit y q then c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A full brick $B_{a,b}$ applies $\\mathrm{CZ}_{a,b}$ and then $R_Y,R_Z$ on each of its two wires.",
+      "id": "full-brick",
+      "lean_fragment": "  let Gate (n : ℕ) := Sum (Fin n × Fin n) (Fin n × Bool)\n  -- On the rotation branch, false means Y and true means Z.\n  let yz (n : ℕ) (q : Fin n) : List (Gate n) :=\n    [Sum.inr (q, false), Sum.inr (q, true)]\n  let brick (n : ℕ) (q r : Fin n) : List (Gate n) :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Evaluate the circuit on column vectors, so each successive gate multiplies the accumulated matrix on the left.",
+      "id": "evaluation-order",
+      "lean_fragment": "    ∀ U : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ,\n      U.conjTranspose * U = 1 → U.det = 1 →\n      ∃ angles : Fin d → ℝ,\n        (gates.foldl\n          (fun (state : ℕ × Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) gate =>\n            match gate with\n            | Sum.inl (q, r) => (state.1, controlledZ q r * state.2)\n            | Sum.inr (q, zAxis) =>\n              let angle := if h : state.1 < d then angles ⟨state.1, h⟩ else 0\n              (state.1 + 1, rotation q zAxis angle * state.2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For $n=3$, repeat the layer $(B_{1,2},B_{2,3})$ six times. Then apply $B_{1,2}$, followed by $\\mathrm{CZ}_{2,3}$ and one $R_Y$ on each of wires $2,3$. There are $63$ angles and $14$ controlled-Z gates.",
+      "id": "three-qubit-circuit",
+      "lean_fragment": "  -- Qubits are numbered from zero in the order of the diagram.\n  realizesAll 3 63 6 [(0, 1), (1, 2)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For $n=4$, repeat the layer $(B_{1,2},B_{3,4},B_{2,3})$ twenty times. Then apply $\\mathrm{CZ}_{1,2}$, followed by $R_Y,R_Z$ on wire $1$ and only $R_Y$ on wire $2$. There are $255$ angles and $61$ controlled-Z gates.",
+      "id": "four-qubit-circuit",
+      "lean_fragment": "      (brick 3 0 1 ++ [Sum.inl (1, 2), Sum.inr (1, false), Sum.inr (2, false)]) ∧\n    realizesAll 4 255 20 [(0, 1), (2, 3), (1, 2)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For $n=5$, repeat the layer $(B_{1,2},B_{3,4},B_{2,3},B_{4,5})$ sixty-three times. This completes the circuit with $1023$ angles and $252$ controlled-Z gates.",
+      "id": "five-qubit-circuit",
+      "lean_fragment": "      (Sum.inl (0, 1) :: (yz 4 0 ++ [Sum.inr (1, false)])) ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-72dd6284e413b7c09066ebb9337566de602ebe63",
+  "reading": {
+    "en": {
+      "contribution": "The statement fixes the three gate lists and asks whether each realizes every matrix in its corresponding special unitary group. It makes the single real angle per rotation and the requirement of exact matrix equality explicit.",
+      "credit": "David Wierichs, Korbinian Kottmann, and Nathan Killoran specified the layouts and proposed universality in the caption of Table One of their November 2025 preprint. They reported numerical rank tests and synthesis of sampled targets.",
+      "motivation": "These templates meet the paper’s lower bounds for both rotation parameters and controlled Z gates. Settling their universality would determine whether those fixed nearest-neighbor layouts can perform exact synthesis for every target in the three special unitary groups.",
+      "statement": "For each $n\\in\\{3,4,5\\}$, let $F_n$ be the matrix-valued map obtained by evaluating the fixed $n$-qubit brick wall circuit specified below, with one independent real angle at each rotation gate. Is every one of the three maps surjective onto the corresponding special unitary group? More precisely, does\n$$\n\\forall n\\in\\{3,4,5\\}\\quad\\forall U\\in\\mathrm{SU}(2^n)\\quad\n\\exists\\theta\\in\\mathbb{R}^{4^n-1}\\quad F_n(\\theta)=U\n$$\nhold, where $\\mathrm{SU}(2^n)=\\{U\\in\\mathbb{C}^{2^n\\times 2^n}:U^\\dagger U=I,\\ \\det U=1\\}$? The equality is entry by entry in the computational basis.",
+      "title": "Surjectivity of the three-, four-, and five-qubit brick wall circuits"
+    },
+    "zh": {
+      "contribution": "题面固定三、四、五量子比特的门表，明确每个旋转门有独立的实角，并把通用性写成对每个特殊酉目标矩阵均可逐项精确实现。",
+      "credit": "David Wierichs、Korbinian Kottmann 和 Nathan Killoran 在二〇二五年十一月发布的预印本第一版中给出这三种电路，并在表一的表注中提出通用性猜想。三位作者报告了数值秩检验和抽样目标矩阵的数值综合实验。",
+      "motivation": "这三个模板达到论文给出的旋转参数数目和受控 Z 门数的下界。解决通用性猜想将确定这三个固定的最近邻线路能否精确实现相应特殊酉群中的每个目标矩阵。",
+      "statement": "对每个 $n\\in\\{3,4,5\\}$，将下述固定的 $n$ 量子比特砖墙电路求值，得到矩阵映射 $F_n$。每个旋转门各有一个独立实角。三个映射是否各自满射到相应的特殊酉群？具体而言，是否成立\n$$\n\\forall n\\in\\{3,4,5\\}\\quad\\forall U\\in\\mathrm{SU}(2^n)\\quad\n\\exists\\theta\\in\\mathbb{R}^{4^n-1}\\quad F_n(\\theta)=U,\n$$\n其中 $\\mathrm{SU}(2^n)=\\{U\\in\\mathbb{C}^{2^n\\times 2^n}:U^\\dagger U=I,\\ \\det U=1\\}$？等式在计算基上逐项成立。",
+      "title": "三、四、五量子比特特殊酉砖墙电路的满射性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-012756-8658-SpecialUnitaryBrickWallCircuitSurjectivity",
+  "review_scope": {
+    "boundary_cases": "The three-qubit circuit ends with a full brick and a brick with only Y rotations. The four-qubit circuit has an asymmetric partial brick. The five-qubit circuit has no remainder. The rotation counts ensure every angle index is in range.",
+    "correspondence": {
+      "conclusion": "For each admissible target there is an angle vector for which the matrix of its fixed circuit equals the chosen target exactly.",
+      "correspondence": "Circuit order is reversed in matrix multiplication on column vectors. Numbering wires from zero and placing the top wire in the least significant bit selects a common basis convention. The half-angle rotations make the real parameter space a periodic lift of the parameter torus, preserving the image.",
+      "definitions": "The special unitary group is characterized by unitarity and determinant one. The evaluator uses the Pauli Y and Z rotations, controlled Z, the chronological gate lists, and the computational basis.",
+      "hypotheses": "Each conjunct uses the fixed schedule for its qubit count and targets every matrix satisfying the two special-unitary equations. Each rotation has an independent real angle.",
+      "reviewer": "site-review-yleQ8rhXaqC_nxmXrJWbcZPrEeDX6WFOgKh8YpuIUYA",
+      "scope": "The three conjuncts are precisely the three special unitary columns of Table One. The conclusion and the exact evaluation map are stated separately from the critical-values conjecture and from the orthogonal and symplectic circuits.",
+      "source_statement": "In the caption of Table One, Wierichs, Kottmann, and Killoran conjecture universality of the displayed circuits on three, four, and five qubits."
+    },
+    "dependencies": "Figure One, Table One, Equation One and footnote two specify the layouts and order. Equation Ten and Appendix F give the circuit map. The numerical results and conditional argument in Section Five support the authors’ motivation for the open question.",
+    "domains": "The three matrix orders are eight, sixteen, and thirty-two. Their angle vector lengths are sixty-three, two hundred fifty-five, and one thousand twenty-three. All angles are real and the target matrices are complex.",
+    "nonvacuity": "Each target group contains the identity. In the selected circuit sizes each embedded controlled Z has an even number of negative diagonal entries, and embedded Pauli rotations have determinant one. Thus every actual gate product lies in the corresponding special unitary group.",
+    "preparer": "site-publication-72dd6284e413b7c09066ebb9337566de602ebe63",
+    "reviewer": "site-review-yleQ8rhXaqC_nxmXrJWbcZPrEeDX6WFOgKh8YpuIUYA",
+    "source_sha256": "ff72e41e5c51aa067b1eaabb044aac0e638c33aafc5d4b46777e1a2154a512ee",
+    "target_digest": "86e51435178fe147cff69cae595f637448d376ee13e9217e8b4d50536bfddb89"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David Wierichs",
+      "Korbinian Kottmann",
+      "Nathan Killoran"
+    ],
+    "locator": "Section Two, page 2, Table One and its caption, Equation One and footnote 2. Figure One on page 1 gives the general layout. Sections Five and Six on page 9 discuss the status of universality.",
+    "path": "README.md",
+    "prior_credit": "David Wierichs, Korbinian Kottmann, and Nathan Killoran specified these three templates and conjectured their universality. They reported numerical Jacobian rank tests and numerical synthesis of sampled target matrices.",
+    "revision": "72dd6284e413b7c09066ebb9337566de602ebe63",
+    "sha256": "ff72e41e5c51aa067b1eaabb044aac0e638c33aafc5d4b46777e1a2154a512ee"
+  },
+  "source_digest": "ff72e41e5c51aa067b1eaabb044aac0e638c33aafc5d4b46777e1a2154a512ee",
+  "sources": {
+    "README.md": {
+      "sha256": "ff72e41e5c51aa067b1eaabb044aac0e638c33aafc5d4b46777e1a2154a512ee"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Gate (n : ℕ) := Sum (Fin n × Fin n) (Fin n × Bool)\n  -- On the rotation branch, false means Y and true means Z.\n  let yz (n : ℕ) (q : Fin n) : List (Gate n) :=\n    [Sum.inr (q, false), Sum.inr (q, true)]\n  let brick (n : ℕ) (q r : Fin n) : List (Gate n) :=\n    Sum.inl (q, r) :: (yz n q ++ yz n r)\n  let realizesAll (n d repetitions : ℕ) (pairs : List (Fin n × Fin n))\n      (remainder : List (Gate n)) : Prop :=\n    let bit (x : Fin (2 ^ n)) (q : Fin n) : Bool := x.val.testBit q.val\n    let controlledZ (q r : Fin n) : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ :=\n      fun x y => if x = y then (if bit x q && bit x r then -1 else 1) else 0\n    let rotation (q : Fin n) (zAxis : Bool) (θ : ℝ) :\n        Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ :=\n      let c := Complex.ofReal (Real.cos (θ / 2))\n      let s := Complex.ofReal (Real.sin (θ / 2))\n      fun x y =>\n        if (List.finRange n).all (fun r => r == q || bit x r == bit y r) then\n          if zAxis then\n            if bit x q == bit y q then\n              if bit x q then c + Complex.I * s else c - Complex.I * s\n            else 0\n          else if bit x q == bit y q then c\n          else if bit x q then s else -s\n        else 0\n    let initial := (List.finRange n).flatMap (fun q => Sum.inr (q, true) :: yz n q)\n    let layer := pairs.flatMap (fun pair => brick n pair.1 pair.2)\n    let gates := initial ++ (List.replicate repetitions layer).flatten ++ remainder\n    ∀ U : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ,\n      U.conjTranspose * U = 1 → U.det = 1 →\n      ∃ angles : Fin d → ℝ,\n        (gates.foldl\n          (fun (state : ℕ × Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) gate =>\n            match gate with\n            | Sum.inl (q, r) => (state.1, controlledZ q r * state.2)\n            | Sum.inr (q, zAxis) =>\n              let angle := if h : state.1 < d then angles ⟨state.1, h⟩ else 0\n              (state.1 + 1, rotation q zAxis angle * state.2))\n          (0, 1)).2 = U\n  -- Qubits are numbered from zero in the order of the diagram.\n  realizesAll 3 63 6 [(0, 1), (1, 2)]\n      (brick 3 0 1 ++ [Sum.inl (1, 2), Sum.inr (1, false), Sum.inr (2, false)]) ∧\n    realizesAll 4 255 20 [(0, 1), (2, 3), (1, 2)]\n      (Sum.inl (0, 1) :: (yz 4 0 ++ [Sum.inr (1, false)])) ∧\n    realizesAll 5 1023 63 [(0, 1), (2, 3), (1, 2), (3, 4)] []\n",
+    "state": "preparing",
+    "target_digest": "86e51435178fe147cff69cae595f637448d376ee13e9217e8b4d50536bfddb89"
+  },
+  "target_id": "proposition"
+}

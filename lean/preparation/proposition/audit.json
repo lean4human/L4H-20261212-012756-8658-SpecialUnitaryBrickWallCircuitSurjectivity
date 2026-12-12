@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The three cases have respectively sixty-three, two hundred fifty-five, and one thousand twenty-three angles. Each case keeps all of its rotation coordinates.",
+      "clause": "all-target-matrices",
+      "conclusion": "For each target there is a parameter vector whose complete circuit matrix is exactly that target. The final conjunction requires this for all three circuits.",
+      "definitions": "The three maps evaluate the separate gate lists. Matrices are written in the computational basis and the parameter functions index individual rotation angles.",
+      "dependencies": "This is the conjecture in Table One. Section Five supplies the matrix-map interpretation, and Section Six records the conjectural status.",
+      "hypotheses": "Each target matrix must satisfy the two special-unitary equations. The rotation angles are real, and the paper gives the fixed gate layout for each qubit count.",
+      "nonvacuity": "Each target group contains its identity matrix, and each real parameter space contains the zero vector, so the scope of the universality question is substantive.",
+      "quantifiers": "Each of the three fixed qubit counts has its own universal quantifier over target matrices and an existential quantifier for the angles after the target is chosen.",
+      "scope_and_credit": "David Wierichs, Korbinian Kottmann, and Nathan Killoran propose this exact joint universality question in the Table One caption.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The matrix orders are eight, sixteen, and thirty-two. Each order uses the same two membership equations, including the determinant constraint.",
+      "clause": "special-unitary-matrices",
+      "conclusion": "The consequent requires equality in the same complex matrix space, with the same row and column indexing on both sides.",
+      "definitions": "The two equations say that the conjugate transpose times the matrix is the identity and that the complex determinant equals one.",
+      "dependencies": "Section Two names the special unitary groups, and Equation Ten realizes the circuit map by matrices of the corresponding order.",
+      "hypotheses": "Both equations apply to the target matrix before the angle witness is required. They express membership in the corresponding special unitary group.",
+      "nonvacuity": "The identity at each of the three matrix orders satisfies both equations and witnesses a nonempty target group.",
+      "quantifiers": "The quantifier ranges over square complex matrices indexed by all computational basis states of the fixed qubit count.",
+      "scope_and_credit": "This clause fixes the target groups of the Table One conjecture credited to Wierichs, Kottmann, and Killoran.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero angle the rotation is the identity. Shifting an angle by four pi preserves both half-angle factors and lifts the torus map exactly to real angles.",
+      "clause": "pauli-rotations",
+      "conclusion": "The resulting block is exactly the prescribed Pauli rotation on that wire. The binary axis flag selects Y when false and Z when true.",
+      "definitions": "The Lean rotation uses the cosine and sine of the half angle. In row and column bit order zero then one, the Y block has off-diagonal entries minus sine and plus sine, while Z has diagonal entries cosine minus or plus the imaginary sine.",
+      "dependencies": "Section Two gives the Euler and brick rotations. Equation Ten and Appendix F explain the parameter torus and direct assignment of inputs to rotations.",
+      "hypotheses": "A matrix entry can be nonzero only when all wires except the selected wire have equal row and column bits, which implements identity on the other wires.",
+      "nonvacuity": "Both Pauli axes occur in the initial layer and throughout the full bricks, with independent angle coordinates available for each occurrence.",
+      "quantifiers": "Every rotation occurrence selects a wire and either the Pauli Y or Pauli Z axis, with its own unrestricted real angle.",
+      "scope_and_credit": "The rotations are part of the circuit definitions of Wierichs, Kottmann, and Killoran. This clause accounts for the matrix encoding of those gates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When either selected bit is zero the diagonal entry is one. Each actual wire pair consists of two distinct adjacent wires.",
+      "clause": "controlled-z",
+      "conclusion": "This matrix is the controlled Z gate specified in the diagrams, acting by the identity on the other wires.",
+      "definitions": "Equal row and column basis indices give a diagonal entry, and the entry is minus one exactly when both selected bits are set.",
+      "dependencies": "Section Two specifies controlled Z as the entangling gate. The endpoints in Table One determine the wire pair for every occurrence.",
+      "hypotheses": "The relevant bits are read from the same computational basis vector, and every off-diagonal entry is zero.",
+      "nonvacuity": "The computational basis in every audited dimension includes vectors with both selected bits set as well as vectors with both bits clear.",
+      "quantifiers": "Every controlled Z occurrence selects the two wires of its brick or of its final remainder gate.",
+      "scope_and_credit": "Controlled Z is part of the original fixed layouts proposed by Wierichs, Kottmann, and Killoran.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For three, four, and five wires the respective prefix lengths are nine, twelve, and fifteen rotations.",
+      "clause": "initial-rotations",
+      "conclusion": "The prefix evaluates to one chronological Z, Y, Z sequence on each wire and assigns three angle coordinates per wire.",
+      "definitions": "The initial gate list traverses the wires and places a Z rotation before the Y and Z rotations selected by the local pair of axis flags.",
+      "dependencies": "The Euler decomposition in Section Two and the Z Y Z boxes at the left of Table One specify this initial layer.",
+      "hypotheses": "The layer is applied before any entangling brick. Rotations on distinct wires commute, so grouping the list by wire preserves the depicted layer.",
+      "nonvacuity": "Each circuit uses this initial layer on every wire, with a free real coordinate for each of its initial rotations.",
+      "quantifiers": "Each wire of a fixed circuit receives the three initial rotations, once per axis occurrence in the depicted sequence.",
+      "scope_and_credit": "The initial layer belongs to the fixed templates of Wierichs, Kottmann, and Killoran and is included verbatim in the circuit definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The truncated bricks in the three- and four-qubit remainders are listed explicitly. The five-qubit schedule ends after complete layers.",
+      "clause": "full-brick",
+      "conclusion": "This expands each depicted full brick into one controlled Z and exactly four angle slots in the gate list.",
+      "definitions": "The brick list starts with controlled Z on the selected pair, then lists Y followed by Z on each of the two wires.",
+      "dependencies": "Section Two explains the elimination of one Z rotation per participating wire and footnote two fixes the circuit and matrix orders.",
+      "hypotheses": "Within a brick the entangling gate acts first. Rotations on its two different wires commute across wires.",
+      "nonvacuity": "Every complete layer has at least two full bricks. The gate counts in Table One include their entangling and rotation gates.",
+      "quantifiers": "Each ordered pair of wires in a complete layer expands to one full brick and four independent rotations.",
+      "scope_and_credit": "The full brick is part of the fixed construction introduced by Wierichs, Kottmann, and Killoran in Table One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-angle fallback is unreachable in each of the three concrete lists. Giving the top wire the least significant bit amounts to a fixed simultaneous basis relabeling.",
+      "clause": "evaluation-order",
+      "conclusion": "The second component of the fold is the total circuit matrix and is equated entry by entry to the target matrix.",
+      "definitions": "The fold starts at the identity and left-multiplies the accumulated matrix by the next gate, using the next angle coordinate on the rotation branch.",
+      "dependencies": "Footnote two in Section Two explains the reverse order of matrix products. Equation Ten and Appendix F specify the evaluated matrix map.",
+      "hypotheses": "The definition uses column vectors and the computational basis. The angle counter increases only on a rotation, and each complete list has exactly the prescribed number of rotations.",
+      "nonvacuity": "The evaluation starts from an identity of positive matrix order and runs through each fully specified finite list at every real parameter point.",
+      "quantifiers": "For every target and angle assignment considered by a circuit clause, list evaluation processes every gate in chronological order.",
+      "scope_and_credit": "This is the matrix evaluator for the original layouts of Wierichs, Kottmann, and Killoran, with an explicit computational basis convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last controlled Z acts on the second and third wires and carries only one Y on each. The full list contains fourteen controlled Z gates.",
+      "clause": "three-qubit-circuit",
+      "conclusion": "For each matrix in the eight-dimensional special unitary representation, the conjecture asks for exact realization by this fixed gate list.",
+      "definitions": "With zero-based wires, the layer uses pairs zero and one, then one and two. The remainder is one full brick and one controlled Z followed by two Y rotations.",
+      "dependencies": "The three-qubit column of Table One gives the layer and the two remainder bricks. Appendix C gives a parameter-preserving Pauli rotation presentation of this same case.",
+      "hypotheses": "The initial layer uses nine rotations. Six complete layers contribute forty-eight, and the remainder contributes six, for a total of sixty-three.",
+      "nonvacuity": "The identity gives a valid target, and all sixty-three coordinates have a rotation slot in the initial layer, repeated layers, or remainder.",
+      "quantifiers": "This conjunct quantifies over every special unitary matrix of order eight and lets the sixty-three real angles depend on the matrix.",
+      "scope_and_credit": "Wierichs, Kottmann, and Killoran explicitly include this fixed three-qubit circuit in the universality conjecture of Table One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the remainder, the first wire receives Y then Z, the second receives Y only, and the other two receive identity. The complete circuit has sixty-one controlled Z gates.",
+      "clause": "four-qubit-circuit",
+      "conclusion": "The fixed four-qubit matrix product must equal the chosen special unitary target at every matrix entry.",
+      "definitions": "The repeated layer pairs the first two and the last two wires before pairing the middle two. The remaining controlled Z acts on the first two wires.",
+      "dependencies": "The four-qubit column of Table One fixes the twenty layers and asymmetric remainder. Its two disjoint first bricks commute.",
+      "hypotheses": "The twelve initial rotations, two hundred forty rotations in the twenty repeated layers, and three final rotations exhaust the parameter vector.",
+      "nonvacuity": "The identity is an admissible target, and the one-angle-per-rotation indexing runs through all two hundred fifty-five angles.",
+      "quantifiers": "This conjunct quantifies over every special unitary matrix of order sixteen, with a separate witness of two hundred fifty-five real angles.",
+      "scope_and_credit": "Wierichs, Kottmann, and Killoran explicitly include this four-qubit circuit as the middle column of the same conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The remainder list is empty. The four bricks in each of the sixty-three layers supply two hundred fifty-two controlled Z gates.",
+      "clause": "five-qubit-circuit",
+      "conclusion": "The resulting fixed five-qubit circuit is required to realize each chosen special unitary target exactly.",
+      "definitions": "A full layer uses the first and second and the third and fourth wires in the first sublayer, then the second and third and the fourth and fifth wires.",
+      "dependencies": "The five-qubit column of Table One provides the alternating sublayers and no remainder. Bricks with disjoint wires commute within each sublayer.",
+      "hypotheses": "The fifteen initial rotations and sixty-three layers of sixteen rotations give one thousand twenty-three angles in total.",
+      "nonvacuity": "The identity qualifies as a target, and the full rotation count supplies every coordinate of the given parameter space.",
+      "quantifiers": "This conjunct quantifies over every special unitary matrix of order thirty-two, with one thousand twenty-three independent real rotation angles as witnesses.",
+      "scope_and_credit": "Wierichs, Kottmann, and Killoran include this fixed five-qubit layout as the final column of their Table One conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e9e93537127d0e3a447b09148ce129995c2caba20c3d9f18901c0d170a87cc28",
+  "repository": "lean4human/L4H-20261212-012756-8658-SpecialUnitaryBrickWallCircuitSurjectivity",
+  "reviewer_operation": "site-review-yleQ8rhXaqC_nxmXrJWbcZPrEeDX6WFOgKh8YpuIUYA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The Table One caption asks for universality of all three fixed special unitary templates. Its three columns give the exact repeated bricks and the remainders, and Section Two with footnote two fixes execution order and the parameter counts. The frozen statement uses the matrix map in Equation Ten with its real, periodic angle lift and requires exact equality for every special unitary target. The audit accounts for the common matrix and gate definitions, the angle assignment and each of the three circuits. Figure Six and the conditional argument in Section Five give the scope of the evidence, and Section Six confirms that universality remains a conjecture in this edition.",
+  "source_digest": "ff72e41e5c51aa067b1eaabb044aac0e638c33aafc5d4b46777e1a2154a512ee",
+  "target_id": "proposition"
+}
